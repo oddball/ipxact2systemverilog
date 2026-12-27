@@ -32,10 +32,9 @@ jobs:
 
       - name: Install system dependencies
         run: |
-          sudo apt-get update
           # gtkwave is unused in CI. g++, make, curl, and pip are already on the
           # runner. --no-install-recommends skips Java, CUPS, and other extras
-          # pulled in by TeX Live.
+          # pulled in by TeX Live. The runner image already has apt package lists.
           sudo apt-get install -y --no-install-recommends \
             pandoc verilator latexmk tex-gyre texlive-latex-extra
 
