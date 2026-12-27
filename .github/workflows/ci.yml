@@ -36,7 +36,9 @@ jobs:
           # runner. --no-install-recommends skips Java, CUPS, and other extras
           # pulled in by TeX Live. The runner image already has apt package lists.
           sudo apt-get install -y --no-install-recommends \
-            pandoc verilator latexmk tex-gyre texlive-latex-extra
+            pandoc verilator latexmk lmodern tex-gyre \
+            texlive-latex-recommended texlive-fonts-recommended \
+            texlive-latex-extra
 
       - name: Install slang
         run: |
