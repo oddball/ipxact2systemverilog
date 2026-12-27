@@ -33,10 +33,11 @@ jobs:
       - name: Install system dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y \
-            pandoc gtkwave verilator python3-pip \
-            texlive-latex-extra latexmk \
-            g++ make curl
+          # gtkwave is unused in CI. g++, make, curl, and pip are already on the
+          # runner. --no-install-recommends skips Java, CUPS, and other extras
+          # pulled in by TeX Live.
+          sudo apt-get install -y --no-install-recommends \
+            pandoc verilator latexmk tex-gyre texlive-latex-extra
 
       - name: Install slang
         run: |
