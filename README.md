@@ -54,12 +54,25 @@ make compile
 make sim
 ```
 
+Validate the generated SystemVerilog with slang, then simulate the
+example register bank with Verilator:
+
+```bash
+make compile_slang
+make sim_verilator
+```
+
 ## Note
 
 You can use <http://pandoc.org/demos.html> to convert to almost any
 fileformat.
 
 ## Validation
+
+slang checks that the generated SystemVerilog parses, type-checks, and
+elaborates. Verilator then compiles and runs `example/tb/tb_sv.sv`.
+The mixed VHDL/SystemVerilog bench in `example/tb/tb.sv` still needs
+ModelSim.
 
 To validate your xml :
 
@@ -80,12 +93,16 @@ some of the files in example/output. Instructions are for MacOsX, similiar packa
 available for Linux and Windows.
 
 ```bash
-brew install pandoc verilator nvc
+brew install pandoc verilator nvc svlang
 
 # if you want to use sphinx
 brew install texlive
 sudo tlmgr install latexmk
 ```
+
+The Homebrew formula for slang is `svlang`. Pre-built `slang` binaries
+are also available from
+https://github.com/MikePopoloski/slang/releases.
 
 ## TODO
 

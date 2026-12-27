@@ -11,7 +11,7 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
 
     steps:
       - name: Checkout repository and submodules
@@ -35,7 +35,16 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y \
             pandoc gtkwave verilator python3-pip \
-            texlive-latex-extra latexmk
+            texlive-latex-extra latexmk \
+            g++ make curl
+
+      - name: Install slang
+        run: |
+          curl -sL -o /tmp/slang-linux-x86_64.tar.gz \
+            https://github.com/MikePopoloski/slang/releases/download/v12.3/slang-linux-x86_64.tar.gz
+          tar -xzf /tmp/slang-linux-x86_64.tar.gz -C /tmp
+          sudo install -m 755 /tmp/slang /usr/local/bin/slang
+          slang --version
 
       - name: Install Python dependencies
         run: pip install -e ".[dev]"
@@ -57,6 +66,12 @@ jobs:
 
       - name: Run 'make compile_verilator'
         run: make compile_verilator
+
+      - name: Run 'make compile_slang'
+        run: make compile_slang
+
+      - name: Run 'make sim_verilator'
+        run: make sim_verilator
 
       - name: Run 'make test_c'
         run: make test_c

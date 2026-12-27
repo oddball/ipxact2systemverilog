@@ -35,6 +35,7 @@ venv
 
 source_me
 obj_dir/
+obj_dir_tb_sv/
 
 example.exe.dSYM/
 example.exe

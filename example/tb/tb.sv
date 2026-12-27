@@ -1,6 +1,6 @@
 `timescale 1 ns/1 ps
 
-include "example_sv_pkg.svh";
+`include "example_sv_pkg.svh";
 
 
 import example_sv_pkg::*;

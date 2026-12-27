@@ -179,6 +179,8 @@ function example_struct_type reset_example();
    r.reg2=reg2_reset_value;
    r.reg3=reg3_reset_value;
    r.reg4=reg4_reset_value;
+   r.reg5='0;
+   r.reg6='0;
    r.reg7=reg7_reset_value;
    r.reg8=reg8_reset_value;
    return r;

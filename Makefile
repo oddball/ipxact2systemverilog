@@ -86,10 +86,34 @@ compile_verilator:
 	verilator --cc example/output_no_default/example_sv_pkg.sv
 	verilator --cc example/output/example2_sv_pkg.sv
 
+# slang elaborates IEEE SystemVerilog. --lint-only is used for package-only
+# files so a missing top module is not reported. sv_dut imports example_sv_pkg,
+# so example2 is checked as a package only.
+SLANG_STD = --std 1800-2017
+SLANG_TIMESCALE = --timescale 1ns/1ps
+
+compile_slang:
+	slang $(SLANG_STD) --lint-only example/output/example_sv_pkg.sv
+	slang $(SLANG_STD) --lint-only example/output_default/example_sv_pkg.sv
+	slang $(SLANG_STD) --lint-only example/output_no_default/example_sv_pkg.sv
+	slang $(SLANG_STD) --lint-only example/output_2022/example_sv_pkg.sv
+	slang $(SLANG_STD) --lint-only example/output/example2_sv_pkg.sv
+	slang $(SLANG_STD) $(SLANG_TIMESCALE) --top sv_dut +incdir+example/output example/output/example_sv_pkg.sv example/tb/sv_dut.sv
+	slang $(SLANG_STD) $(SLANG_TIMESCALE) --top sv_dut +incdir+example/output_default example/output_default/example_sv_pkg.sv example/tb/sv_dut.sv
+	slang $(SLANG_STD) $(SLANG_TIMESCALE) --top sv_dut +incdir+example/output_no_default example/output_no_default/example_sv_pkg.sv example/tb/sv_dut.sv
+	slang $(SLANG_STD) $(SLANG_TIMESCALE) --top sv_dut +incdir+example/output_2022 example/output_2022/example_sv_pkg.sv example/tb/sv_dut.sv
+	slang $(SLANG_STD) $(SLANG_TIMESCALE) --top tb_sv +incdir+example/output example/output/example_sv_pkg.sv example/tb/sv_dut.sv example/tb/tb_sv.sv
+
+sim_verilator:
+	verilator --binary --timing --top-module tb_sv -Mdir obj_dir_tb_sv \
+		-Wno-TIMESCALEMOD +incdir+example/output \
+		example/output/example_sv_pkg.sv example/tb/sv_dut.sv example/tb/tb_sv.sv
+	./obj_dir_tb_sv/Vtb_sv
+
 compile_icarus:
 	iverilog -g2012 -o foo example/output/*.sv
 
-.PHONY: whole_library example/output test_2022 venv
+.PHONY: whole_library example/output test_2022 venv compile_slang sim_verilator
 
 sim: whole_library
 	vsim tb -novopt -c -do "run -all; quit -force"
@@ -104,7 +128,7 @@ indent:
 clean:
 	rm -rf work transcript vsim.wlf vmakefile vsim.dbg
 	rm -rf vhd_dut *.o *.cf nvc_work
-	rm -rf a.out tb_sim obj_dir tb_icarus_sim tb_pkg_sim tb_sv_sim
+	rm -rf a.out tb_sim obj_dir obj_dir_tb_sv tb_icarus_sim tb_pkg_sim tb_sv_sim
 
 validate:
 	xmllint --noout --schema ipxact2systemverilog/xml/ipxact-1.5/component.xsd  example/input/test.xml

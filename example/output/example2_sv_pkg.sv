@@ -81,6 +81,8 @@ endfunction
 
 function example2_struct_type reset_example2();
    example2_struct_type r;
+   r.reg0='0;
+   r.reg1='0;
    r.samename=samename_reset_value;
    return r;
 endfunction
