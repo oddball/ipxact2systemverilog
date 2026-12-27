@@ -1128,6 +1128,8 @@ class SystemVerilogAddressBlock(AddressBlockClass):
         for reg in self.register_list:
             if reg.reset_value:
                 r += "   r." + reg.name + "=" + reg.name + "_reset_value;\n"
+            else:
+                r += "   r." + reg.name + "='0;\n"
         r += "   return r;\n"
         r += "endfunction\n"
         r += "\n"
