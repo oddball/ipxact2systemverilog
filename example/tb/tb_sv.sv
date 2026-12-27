@@ -52,24 +52,24 @@ module tb_sv;
    task automatic write_reg(input logic [addressWidth-1:0] addr,
                             input logic [width-1:0] data);
       @(posedge clk);
-      address <= addr;
-      writeData <= data;
-      writeEnable <= 1'b1;
-      readEnable <= 1'b0;
+      address = addr;
+      writeData = data;
+      writeEnable = 1'b1;
+      readEnable = 1'b0;
       @(posedge clk);
-      writeEnable <= 1'b0;
+      writeEnable = 1'b0;
    endtask
 
    task automatic read_reg(input logic [addressWidth-1:0] addr,
                            output logic [width-1:0] data);
       @(posedge clk);
-      address <= addr;
-      writeEnable <= 1'b0;
-      readEnable <= 1'b1;
+      address = addr;
+      writeEnable = 1'b0;
+      readEnable = 1'b1;
       @(posedge clk);
       #1;
       data = readData;
-      readEnable <= 1'b0;
+      readEnable = 1'b0;
    endtask
 
    initial begin
